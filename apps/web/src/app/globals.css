@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-panel: var(--panel);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-content: var(--content);
+  --color-content-muted: var(--content-muted);
+  --color-content-subtle: var(--content-subtle);
+
+  /* Editor-only tokens: the canvas work area sits one step further "back"
+     than --surface (recessed, like a cutting mat), and --overlay is a
+     hover/active tint that has to flip sign between themes (white-on-dark
+     vs black-on-light) rather than just change shade. */
+  --color-canvas: var(--canvas);
+  --color-overlay: var(--overlay);
+  --color-overlay-strong: var(--overlay-strong);
+}
+
+@layer base {
+  :root {
+    --surface: #f8fafc;
+    --surface-hover: #f1f5f9;
+    --panel: #ffffff;
+
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    --content: #0f172a;
+    --content-muted: #475569;
+    --content-subtle: #94a3b8;
+
+    --canvas: #e2e8f0;
+    --overlay: rgb(15 23 42 / 4%);
+    --overlay-strong: rgb(15 23 42 / 8%);
+  }
+
+  .dark {
+    --surface: #030712;
+    --surface-hover: #111827;
+    --panel: #0b0f19;
+
+    --border: #1e293b;
+    --border-strong: #334155;
+
+    --content: #f8fafc;
+    --content-muted: #cbd5e1;
+    --content-subtle: #64748b;
+
+    --canvas: #050810;
+    --overlay: rgb(255 255 255 / 6%);
+    --overlay-strong: rgb(255 255 255 / 12%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--content);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Animations & Glassmorphism */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounceSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 12s linear infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounceSlow 3s ease-in-out infinite;
+}
+
+/* Elegant scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--content-subtle);
+}

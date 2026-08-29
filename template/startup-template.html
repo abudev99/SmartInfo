@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <!-- STREAMING_CHUNK:Configuring fonts and icons... -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- STREAMING_CHUNK:Styling the layout grid and main containers... -->
+    <style>
+        :root {
+            --green-primary: #CDE394; /* Rasmga mos och yashil */
+            --bg-color: #F3F4F1;
+            --card-bg: #FFFFFF;
+            --card-inner-bg: #F4F5F0;
+            --text-dark: #2B2C30;
+            --text-gray: #4A4A4A;
+            --diamond-blue: #3B82F6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Lora', serif;
+            color: var(--text-dark);
+            padding: 20px;
+        }
+
+        /* A4 Landscape Page */
+        .page {
+            width: 297mm;
+            height: 210mm;
+            background: var(--bg-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 8mm 12mm;
+            gap: 6mm;
+        }
+
+        @media print {
+            body { background: none; padding: 0; }
+            .page { box-shadow: none; width: 100%; height: 100%; page-break-after: always; padding: 8mm 12mm; }
+            @page { size: A4 landscape; margin: 0; }
+        }
+
+        /* STREAMING_CHUNK:Adding the top header bar with logos... */
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 14mm;
+        }
+
+        .header-left {
+            background-color: var(--green-primary);
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px 0 10px;
+            height: 100%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-left .camel-icon {
+            font-size: 28px;
+            color: #6D4C41;
+            margin-right: 12px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-left h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+        
+        .header-left h1 span.sans {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .header-right {
+            background-color: #2D2E33;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            height: 100%;
+            gap: 20px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .logo-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-item:not(:last-child) {
+            border-right: 1px solid rgba(255,255,255,0.2);
+            padding-right: 20px;
+        }
+
+        .logo-icon {
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 7px;
+            line-height: 1.2;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* STREAMING_CHUNK:Building the main grid system... */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 6mm;
+            flex-grow: 1;
+        }
+
+        /* Card Component */
+        .card {
+            display: flex;
+            flex-direction: column;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+            background: var(--card-bg);
+            height: 100%;
+        }
+
+        .card-header {
+            background-color: var(--green-primary);
+            color: #1A2015;
+            text-align: center;
+            padding: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-body {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: var(--card-inner-bg); /* Rasmga mos och kulrang fon */
+        }
+
+        /* Areas assignment */
+        .area-loyiha { grid-column: 1; grid-row: 1; }
+        .area-ishlash { grid-column: 2; grid-row: 1; }
+        .area-xususiyat { grid-column: 3; grid-row: 1 / span 2; }
+        .area-bozor { grid-column: 1; grid-row: 2; }
+        .area-korsatgich { grid-column: 2; grid-row: 2; }
+        .area-team { grid-column: 1 / span 2; grid-row: 3; }
+        .area-maqsad { grid-column: 3; grid-row: 3; }
+
+        /* STREAMING_CHUNK:Styling specific sections and typography... */
+        .text-loyiha {
+            font-size: 12.5px;
+            line-height: 1.6;
+            text-align: center;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .mech-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mech-list li {
+            font-size: 10.5px;
+            line-height: 1.4;
+            color: var(--text-gray);
+            position: relative;
+            padding-left: 12px;
+        }
+
+        .mech-list li::before {
+            content: '◆';
+            color: var(--diamond-blue);
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 12px;
+        }
+
+        .mech-list strong {
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        /* Grid inside Cards */
+        .inner-grid-2x2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 8px;
+            height: 100%;
+        }
+
+        .gray-box {
+            background-color: #FFFFFF; /* Qutilar rangi oq bo'lishi kerak */
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .gray-box.left-align {
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .stat-large {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .stat-unit {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stat-desc {
+            font-size: 11px;
+            color: var(--text-gray);
+            line-height: 1.3;
+            margin-top: 4px;
+        }
+
+        /* STREAMING_CHUNK:Styling Features and Team sections... */
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            height: 100%;
+        }
+
+        .feature-item {
+            background-color: var(--card-inner-bg);
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .feature-item.row {
+            flex-direction: row;
+        }
+
+        .feature-icon-box {
+            background-color: var(--green-primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%; /* Dumaloq shakl */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            font-size: 20px;
+            color: #1A2015;
+        }
+
+        .feature-text h4 {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .feature-text p {
+            font-size: 10px;
+            color: var(--text-gray);
+            line-height: 1.3;
+        }
+
+        .features-bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .features-bottom-row .feature-item {
+            flex-direction: row;
+            text-align: left;
+            padding: 8px;
+            align-items: center;
+        }
+
+        .features-bottom-row .feature-text p {
+            font-size: 9px;
+        }
+
+        /* Team Card */
+        .team-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .team-member {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .team-member img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--card-inner-bg);
+        }
+
+        .member-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .member-info h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .member-info p {
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+
+        /* Goals Section */
+        .maqsad-icon {
+            background-color: var(--green-primary);
+            width: 50px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: #1A2015;
+            margin: 0 auto 15px auto;
+        }
+
+        .maqsad-text {
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.5;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .maqsad-text strong {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        [data-editable="text"]:hover {
+            outline: 1px dashed #A4D055;
+            cursor: text;
+            background-color: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <!-- STREAMING_CHUNK:Rendering the Header with logos... -->
+        <header class="header-row">
+            <div class="header-left">
+                <div class="camel-icon">
+                    <i class="fa-solid fa-camel"></i>
+                </div>
+                <h1 contenteditable="true" data-editable="text">
+                    Silk Line Expo <span class="sans">STARTUP LOYIHASI</span>
+                </h1>
+            </div>
+            
+            <div class="header-right">
+                <div class="logo-item">
+                    <i class="fa-solid fa-star-of-life logo-icon"></i>
+                    <div class="logo-text" contenteditable="true" data-editable="text">
+                        ЎЗБЕКИСТОН РЕСПУБЛИКАСИ<br>РАҚАМЛИ ТЕХНОЛОГИЯЛАР<br>ВАЗИРЛИГИ
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <i class="fa-solid fa-leaf logo-icon" style="color: var(--green-primary);"></i>
+                    <div class="logo-text" contenteditable="true" data-editable="text" style="font-size: 10px; color: var(--green-primary);">
+                        IT PARK<br><span style="font-size: 6px; color: white;">UZBEKISTAN</span>
+                    </div>
+                </div>
+                <div class="logo-item">
+                    <i class="fa-solid fa-layer-group logo-icon" style="color: #3B82F6;"></i>
+                    <div class="logo-text" contenteditable="true" data-editable="text" style="font-size: 10px;">
+                        STARTUP<br>GARAGE
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- STREAMING_CHUNK:Constructing the Main Grid Structure... -->
+        <main class="main-content">
+            
+            <!-- Card 1: Loyiha Tavsifi -->
+            <div class="card area-loyiha">
+                <div class="card-header" contenteditable="true" data-editable="text">LOYIHA TAVSIFI</div>
+                <div class="card-body">
+                    <p class="text-loyiha" contenteditable="true" data-editable="text">
+                        <strong>SilkLinExpo</strong> — bu ishlab chiqaruvchilar va vositachilarni yagona raqamli platformada bog‘lovchi B2B eksport ekotizimi. Platformada mahsulotlar global bozorga onlayn tarzda taklif qilinadi, elektron shartnomalar, logistika, bojxona va sertifikatlash jarayonlari avtomatlashtiriladi.<br><br>
+                        SilkLinExpo eksport jarayonlarini soddalashtiradi, xarajatlarni oldindan hisoblaydi va “Made in Uzbekistan” brendini dunyoga targ‘ib qiladi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 2: Ishlash Mexanizmi -->
+            <div class="card area-ishlash">
+                <div class="card-header" contenteditable="true" data-editable="text">ISHLASH MEXANIZMI</div>
+                <div class="card-body">
+                    <ul class="mech-list">
+                        <li>
+                            <strong contenteditable="true" data-editable="text">1. CRM Tizimi (Web & Mobil)</strong><br>
+                            <span contenteditable="true" data-editable="text">Platforma boshqa tizimlar bilan integratsiyalashgan va avtomatlashtirilgan aloqa vositalariga ega.</span>
+                        </li>
+                        <li>
+                            <strong contenteditable="true" data-editable="text">2. Raqamli Buyurtma va Shartnoma</strong><br>
+                            <span contenteditable="true" data-editable="text">Buyurtma asosida avtomatik e-shartnoma tuziladi. Mahsulot detali, to‘lov va yetkazib berish shartlari tizimda shaffof tarzda rasmiylashtiriladi.</span>
+                        </li>
+                        <li>
+                            <strong contenteditable="true" data-editable="text">3. Aqlli Logistika</strong><br>
+                            <span contenteditable="true" data-editable="text">Yuk harakati onlayn kuzatib boriladi, hamkorlar bilan bevosita bog‘laniladi.</span>
+                        </li>
+                        <li>
+                            <strong contenteditable="true" data-editable="text">4. Avto-Deklaratsiya</strong><br>
+                            <span contenteditable="true" data-editable="text">HS-kod, sertifikat va eksport hujjatlari avtomatik to‘ldiriladi. Tizim elektron bojxona bilan bog‘langan, inson aralashuvi minimal darajada.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- STREAMING_CHUNK:Adding Features List card... -->
+            <!-- Card 3: Xususiyatlari (Spans 2 rows) -->
+            <div class="card area-xususiyat">
+                <div class="card-header" contenteditable="true" data-editable="text">XUSUSIYATLARI</div>
+                <div class="card-body">
+                    <div class="features-list">
+                        <!-- Feature 1 -->
+                        <div class="feature-item">
+                            <div class="feature-icon-box"><i class="fa-solid fa-laptop-code"></i></div>
+                            <div class="feature-text" style="flex-grow: 1;">
+                                <h4 contenteditable="true" data-editable="text">Online eksport imkoniyati</h4>
+                                <p contenteditable="true" data-editable="text">Ishlab chiqaruvchilar mahsulotlarini global bozorlarga raqamli tarzda eksport qiladi.</p>
+                            </div>
+                        </div>
+                        <!-- Feature 2 -->
+                        <div class="feature-item">
+                            <div class="feature-icon-box"><i class="fa-solid fa-comment-dots"></i></div>
+                            <div class="feature-text" style="flex-grow: 1;">
+                                <h4 contenteditable="true" data-editable="text">Elektron shartnoma tizimi</h4>
+                                <p contenteditable="true" data-editable="text">Ishlab chiqaruvchilar va vositachilar o‘rtasida e-shartnomalar tez va huquqiy asosda rasmiylashtiriladi.</p>
+                            </div>
+                        </div>
+                        <!-- Feature 3 -->
+                        <div class="feature-item">
+                            <div class="feature-icon-box"><i class="fa-solid fa-truck-fast"></i></div>
+                            <div class="feature-text" style="flex-grow: 1;">
+                                <h4 contenteditable="true" data-editable="text">Integratsiyalashgan logistika xizmatlari</h4>
+                                <p contenteditable="true" data-editable="text">Transport, deklaratsiya va sertifikatlash bir joyda, bir tizim orqali amalga oshiriladi.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Features Bottom Row -->
+                        <div class="features-bottom-row">
+                            <div class="feature-item">
+                                <div class="feature-icon-box" style="width: 32px; height: 32px; font-size: 14px;"><i class="fa-solid fa-server"></i></div>
+                                <div class="feature-text">
+                                    <p contenteditable="true" data-editable="text" style="line-height: 1.2;">Multitil platforma<br>10 ta xalqaro tilni qo‘llab-quvvatlaydi</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon-box" style="width: 32px; height: 32px; font-size: 14px;"><i class="fa-solid fa-chart-pie"></i></div>
+                                <div class="feature-text">
+                                    <p contenteditable="true" data-editable="text" style="line-height: 1.2;">Mahsulot yetkazib berilgunga qadar barcha xarajatlar kalkulyatori</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STREAMING_CHUNK:Inserting Market and Statistics Grids... -->
+            <!-- Card 4: Bozor -->
+            <div class="card area-bozor">
+                <div class="card-header" contenteditable="true" data-editable="text">BOZOR</div>
+                <div class="card-body">
+                    <div class="inner-grid-2x2">
+                        <div class="gray-box left-align" style="justify-content: center; padding-left: 20px;">
+                            <span class="stat-large" style="font-size: 18px; font-weight: 500;" contenteditable="true" data-editable="text">Markaziy osiyo<br>bo‘yicha</span>
+                        </div>
+                        <div class="gray-box">
+                            <div>
+                                <span class="stat-large" contenteditable="true" data-editable="text">14,7</span> 
+                                <span class="stat-unit" contenteditable="true" data-editable="text">mlrd AQSh</span>
+                            </div>
+                            <div class="stat-desc" contenteditable="true" data-editable="text">dollar Jami mavjud bozor</div>
+                        </div>
+                        <div class="gray-box">
+                            <div>
+                                <span class="stat-large" contenteditable="true" data-editable="text">8,1</span> 
+                                <span class="stat-unit" contenteditable="true" data-editable="text">mlrd</span>
+                            </div>
+                            <div class="stat-desc" contenteditable="true" data-editable="text" style="margin-top: 0;">AQSh dollar<br>Ehtiyoji mavjud bozor</div>
+                        </div>
+                        <div class="gray-box">
+                            <div>
+                                <span class="stat-large" contenteditable="true" data-editable="text">24</span> 
+                                <span class="stat-unit" contenteditable="true" data-editable="text">mln AQSh dollar</span>
+                            </div>
+                            <div class="stat-desc" contenteditable="true" data-editable="text">Xizmat ko‘rsatish mumkin bo‘lgan bozor</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Ko'rsatgichlar -->
+            <div class="card area-korsatgich">
+                <div class="card-header" contenteditable="true" data-editable="text">KO‘RSATGICHLAR</div>
+                <div class="card-body">
+                    <div class="inner-grid-2x2">
+                        <div class="gray-box">
+                            <div>
+                                <span class="stat-large" contenteditable="true" data-editable="text">38</span> 
+                                <span class="stat-unit" contenteditable="true" data-editable="text">nafar</span>
+                            </div>
+                            <div class="stat-desc" contenteditable="true" data-editable="text">Ish bilan taminlangan xodimlar</div>
+                        </div>
+                        <div class="gray-box">
+                            <div class="stat-large" contenteditable="true" data-editable="text">500+</div>
+                            <div class="stat-desc" contenteditable="true" data-editable="text">Ishlab chiqaruvchi korxonalar</div>
+                        </div>
+                        <div class="gray-box">
+                            <div class="stat-large" contenteditable="true" data-editable="text">100+</div>
+                            <div class="stat-desc" contenteditable="true" data-editable="text">Maxsulotlar sotib oluvchi vositachilar</div>
+                        </div>
+                        <div class="gray-box">
+                            <div class="stat-large" contenteditable="true" data-editable="text">10,000+</div>
+                            <div class="stat-desc" contenteditable="true" data-editable="text">Maxsulotlar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STREAMING_CHUNK:Finalizing Team and Goals sections... -->
+            <!-- Card 6: Team (Bottom Left, Spans 2 columns) -->
+            <div class="team-card area-team">
+                <div class="team-member">
+                    <img src="https://ui-avatars.com/api/?name=Jasurbek+Qurbonov&background=2B2C30&color=fff" alt="Jasurbek">
+                    <div class="member-info">
+                        <h4 contenteditable="true" data-editable="text">Jasurbek<br>Qurbonov</h4>
+                        <p contenteditable="true" data-editable="text">Bosh ijrochi rahbar<br>(CEO)</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="https://ui-avatars.com/api/?name=Abduxalim+Toxtayev&background=2B2C30&color=fff" alt="Abduxalim">
+                    <div class="member-info">
+                        <h4 contenteditable="true" data-editable="text">Abduxalim<br>Toxtayev</h4>
+                        <p contenteditable="true" data-editable="text">Texnik rahbar<br>(CTO)</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="https://ui-avatars.com/api/?name=Ismail+Allaberdiyev&background=2B2C30&color=fff" alt="Ismail">
+                    <div class="member-info">
+                        <h4 contenteditable="true" data-editable="text">Ismail<br>Allaberdiyev</h4>
+                        <p contenteditable="true" data-editable="text">Strategik hamkor<br>(Partner)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7: Rivojlanish Maqsadlari -->
+            <div class="card area-maqsad">
+                <div class="card-header" contenteditable="true" data-editable="text">RIVOJLANISH MAQSADLARI</div>
+                <div class="card-body" style="background-color: var(--card-inner-bg);">
+                    <div class="maqsad-icon">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                    </div>
+                    <p class="maqsad-text" contenteditable="true" data-editable="text">
+                        <strong>“Made in Uzbekistan”</strong> brendini targ‘ib etib, yosh tadbirkorlar va eksportchilar uchun yangi imkoniyatlar yaratish.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
